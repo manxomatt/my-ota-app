@@ -1,0 +1,7 @@
+{
+  "name": "my-ota-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "vue-vite"
+}
