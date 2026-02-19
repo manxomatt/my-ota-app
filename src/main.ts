@@ -3,6 +3,7 @@ import App from './App.vue'
 import router from './router';
 
 import { IonicVue } from '@ionic/vue';
+import { CapacitorUpdater } from '@capgo/capacitor-updater';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/vue/css/core.css';
@@ -40,4 +41,12 @@ const app = createApp(App)
 
 router.isReady().then(() => {
   app.mount('#app');
+  // Notify the Capgo updater that the web app is ready.
+  // This prevents CapgoUpdater errors like: "Did you forget to call 'notifyAppReady()'"
+  try {
+    (CapacitorUpdater as any)?.notifyAppReady?.();
+    console.log('CapacitorUpdater: notifyAppReady called');
+  } catch (e) {
+    console.warn('CapacitorUpdater: notifyAppReady failed or not available', e);
+  }
 });

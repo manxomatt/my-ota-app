@@ -11,6 +11,16 @@ export default defineConfig({
     vue(),
     legacy()
   ],
+  // server: {
+  //   proxy: {
+  //     '/api/ota': {
+  //       target: 'https://pointhub-s3.s3.ap-southeast-1.amazonaws.com',
+  //       changeOrigin: true,
+  //       secure: true,
+  //       rewrite: (path) => path.replace(/^\/api\/ota/, '/ota-version.json')
+  //     }
+  //   }
+  // },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
